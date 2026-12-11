@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Guía de Actualización de Control Remoto Philips</title>
+  <style>
+    :root {
+      --philips-blue: #0B5ED7;
+      --philips-dark: #003B73;
+      --philips-light: #EBF3FF;
+      --accent-green: #16A34A;
+      --bg-page: #F1F5F9;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #002B5B 0%, #0B5ED7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .presentation-wrapper {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 18, 46, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 82vh;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 2.5px;
+      color: var(--philips-blue);
+      user-select: none;
+    }
+
+    .slide-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--philips-dark);
+      background: var(--philips-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #E2E8F0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--philips-blue), #22C55E);
+      width: 11.11%;
+      transition: width 0.35s ease;
+    }
+
+    /* Slides Viewport */
+    .slides-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      padding: 24px 28px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Cover Slide */
+    .hero-slide {
+      text-align: center;
+      align-items: center;
+      padding: 24px 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--philips-light);
+      color: var(--philips-blue);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--philips-dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.55;
+      margin-bottom: 30px;
+    }
+
+    .primary-btn {
+      background: var(--philips-blue);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px 32px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(11, 94, 215, 0.3);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--philips-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Two-column Step Layout */
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-info h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      color: var(--philips-dark);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .instruction-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .instruction-item {
+      background: #F8FAFC;
+      border-left: 4px solid var(--philips-blue);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .instruction-item strong {
+      color: var(--philips-dark);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 1.04rem;
+    }
+
+    .button-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      background: var(--philips-light);
+      color: var(--philips-blue);
+      border: 1px solid #BFDBFE;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+
+    /* Tips Grid (Slide 2) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .tip-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .tip-card h3 {
+      color: var(--philips-blue);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .tip-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    /* Animated GIF Media Frame */
+    .media-box {
+      background: #F8FAFC;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      max-height: 440px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-box img {
+      max-width: 100%;
+      max-height: 390px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .media-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .missing-gif-hint {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .missing-gif-hint code {
+      background: #E2E8F0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--philips-dark);
+      font-weight: 700;
+    }
+
+    /* Bottom Navigation Controls */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-color);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #FFFFFF;
+      color: var(--philips-dark);
+      border: 1px solid #CBD5E1;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--philips-light);
+      border-color: var(--philips-blue);
+      color: var(--philips-blue);
+    }
+
+    .nav-btn.next {
+      background: var(--philips-blue);
+      color: #FFFFFF;
+      border-color: var(--philips-blue);
+    }
+
+    .nav-btn.next:hover:not(:disabled) {
+      background: var(--philips-dark);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--philips-blue);
+      transform: scale(1.3);
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #DCFCE7;
+      color: var(--accent-green);
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    /* Responsive Mobile Adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 6px;
+      }
+      .presentation-wrapper {
+        min-height: 92vh;
+        border-radius: 16px;
+      }
+      .slides-viewport {
+        padding: 18px 16px;
+      }
+      .step-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      .media-box {
+        min-height: 220px;
+        max-height: 340px;
+      }
+      .media-box img {
+        max-height: 290px;
+      }
+      .nav-btn {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="presentation-wrapper" id="app">
+    <header class="top-bar">
+      <div class="brand-logo">PHILIPS</div>
+      <div class="slide-counter" id="slideCounter">1 / 9</div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <section class="slides-viewport" id="slidesViewport">
+
+      <!-- SLIDE 1 -->
+      <article class="slide hero-slide active">
+        <span class="badge">Guía Interactiva • Soporte Oficial</span>
+        <h1 class="hero-title">Actualización de Control Remoto</h1>
+        <p class="hero-subtitle">
+          Sigue estos 7 pasos sencillos desde tu celular para actualizar tu control Philips en menos de dos minutos.
+        </p>
+        <button class="primary-btn" onclick="nextSlide()">Comenzar Guía →</button>
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide">
+        <span class="badge">Para un resultado perfecto</span>
+        <h2 style="font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--philips-dark); margin-bottom: 14px;">
+          Consejos Durante la Actualización
+        </h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>1. Mantén ambos equipos juntos</h3>
+            <p>Deja el control remoto al lado de tu celular hasta completar el 100%.</p>
+          </div>
+          <div class="tip-card">
+            <h3>2. No bloquees la pantalla</h3>
+            <p>Mantén encendido el teléfono y abierta la ventana del navegador en todo momento.</p>
+          </div>
+          <div class="tip-card">
+            <h3>3. Respeta los 5 segundos</h3>
+            <p>Cumple las pausas iniciales al desconectar el televisor y retirar las baterías.</p>
+          </div>
+          <div class="tip-card">
+            <h3>4. ¿Tienes otro control?</h3>
+            <p>Toca el botón <strong>"Actualizar otro control"</strong> al finalizar el proceso.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Paso 1 de 7 • Preparación</span>
+            <h2>Reinicio Eléctrico Rápido</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Apaga el televisor con el control</strong>
+                Presiona el botón rojo de encendido para apagar tu pantalla Philips.
+              </li>
+              <li class="instruction-item">
+                <strong>Desenchufa el televisor</strong>
+                Retira el cable de corriente del tomacorriente durante <strong>5 segundos</strong> y vuelve a conectarlo.
+              </li>
+            </ul>
+          </div>
+          <div class="media-box">
+            <img src="paso1.gif" alt="Paso 1: Apagar y desconectar televisor Philips"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso1.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Animación interactiva • Paso 1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Pasos 2 y 3 de 7 • Baterías del Control</span>
+            <h2>Reinicia las Baterías del Control</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Paso 2: Saca las baterías</strong>
+                Retira ambas baterías de tu control remoto durante <strong>5 segundos</strong>.
+              </li>
+              <li class="instruction-item">
+                <strong>Paso 3: Vuelve a introducirlas</strong>
+                Colócalas nuevamente respetando los signos de polaridad <strong>+ y −</strong>.
+              </li>
+            </ul>
+          </div>
+          <div class="media-box">
+            <img src="paso2.gif" alt="Pasos 2 y 3: Retirar y colocar baterías"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso2.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Animación interactiva • Pasos 2 y 3</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Paso 4 de 7 • Herramienta Oficial</span>
+            <h2>Abre el Enlace Enviado en tu Celular</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Abre el enlace en Android</strong>
+                Ingresa desde el navegador de tu teléfono al <strong>Actualizador Control Philips</strong>.
+              </li>
+              <li class="instruction-item">
+                <strong>No cierres la ventana</strong>
+                Mantén abierta esta pantalla y presiona el botón azul <strong>Buscar "APHRC" y Actualizar</strong>.
+              </li>
+            </ul>
+          </div>
+          <div class="media-box">
+            <img src="paso4.gif" alt="Paso 4: Presionar botón azul en Actualizador Control Philips"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso4.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Actualizador Control Philips • Paso 4</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Paso 5 de 7 • Modo Vinculación</span>
+            <h2>Activa el Modo Vinculación del Control</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Presiona juntos por 6 segundos</strong>
+                Mantén pulsados los botones <strong>Atrás</strong> e <strong>Inicio</strong> al mismo tiempo.
+              </li>
+              <li class="instruction-item">
+                <strong>Luz azul parpadeando</strong>
+                Suelta los botones al ver el destello azul en la parte superior del control y no cierres el enlace de tu celular.
+              </li>
+            </ul>
+            <div class="button-pills">
+              <span class="pill">← Botón Atrás</span>
+              <span class="pill">⌂ Botón Inicio</span>
+            </div>
+          </div>
+          <div class="media-box">
+            <img src="paso5.gif" alt="Paso 5: Luz azul parpadeando en el control Philips"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso5.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Luz indicadora azul activa • Paso 5</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Paso 6 de 7 • Pantalla Interactiva</span>
+            <h2>Selecciona "APHRC" y Sincroniza</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Verifica tu Bluetooth encendido</strong>
+                Asegúrate de tener el Bluetooth activo en tu teléfono celular.
+              </li>
+              <li class="instruction-item">
+                <strong>Sincroniza el control Philips “APHRC”</strong>
+                En la ventana emergente de tu navegador, selecciona <strong>APHRC</strong> y toca <strong>Sincronizar</strong>.
+              </li>
+            </ul>
+          </div>
+          <div class="media-box">
+            <img src="paso6.gif" alt="Paso 6: Seleccionar APHRC y Sincronizar"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso6.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Vinculación Bluetooth APHRC • Paso 6</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8 -->
+      <article class="slide">
+        <div class="step-grid">
+          <div class="step-info">
+            <span class="badge">Paso 7 de 7 • Carga en Progreso</span>
+            <h2>Mantén Cerca el Celular y el Control hasta el 100%</h2>
+            <ul class="instruction-list">
+              <li class="instruction-item">
+                <strong>Actualizando control... Manténgalo cerca</strong>
+                Deja ambos dispositivos juntos mientras avanza la barra de progreso hasta completar los paquetes al <strong>100%</strong>.
+              </li>
+              <li class="instruction-item">
+                <strong>Confirmación automática en pantalla</strong>
+                Al finalizar verás el aviso: <em>"¡LISTO! Su control Philips ya está actualizado."</em>
+              </li>
+            </ul>
+          </div>
+          <div class="media-box">
+            <img src="paso7.gif" alt="Paso 7: Progreso de actualización hasta el 100%"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="missing-gif-hint">
+              Sube el archivo <code>paso7.gif</code> junto a <code>index.html</code> en tu repositorio de GitHub para ver esta animación.
+            </div>
+            <span class="media-caption">Progreso en tiempo real • Paso 7</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 9 -->
+      <article class="slide hero-slide">
+        <div class="success-badge">✓</div>
+        <span class="badge">Proceso Finalizado • Philips</span>
+        <h1 class="hero-title">¡Control Actualizado!</h1>
+        <p class="hero-subtitle">
+          Ya puedes usar tu control remoto Philips con total normalidad. Si tienes otro control para actualizar, toca <strong>"Actualizar otro control"</strong> en la aplicación web.
+        </p>
+        <button class="primary-btn" onclick="goToSlide(0)">↺ Volver a ver la guía</button>
+      </article>
+
+    </section>
+
+    <footer class="nav-bar">
+      <button class="nav-btn" id="prevBtn" onclick="prevSlide()" disabled>← Anterior</button>
+      <div class="dots-container" id="dotsContainer"></div>
+      <button class="nav-btn next" id="nextBtn" onclick="nextSlide()">Siguiente →</button>
+    </footer>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    // Create pagination dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}`);
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      nextBtn.textContent = currentSlide === totalSlides - 1 ? 'Finalizado ✓' : 'Siguiente →';
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateUI();
+      }
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Touch swipe navigation for mobile phones
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const viewport = document.getElementById('slidesViewport');
+
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
